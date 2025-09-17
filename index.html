@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Pemantauan + Gamifikasi (Demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>AI Pemantauan Automatik + Gamifikasi 🎉</h1>
+      <p class="subtitle">Semak tatabahasa, ejaan & gaya. Dapatkan mata, bintang & lencana!</p>
+    </header>
+
+    <section class="editor">
+      <label for="inputText">Tulis atau tampal teks anda:</label>
+      <textarea id="inputText" rows="10" spellcheck="true" placeholder="Tulis karangan ringkas anda..."></textarea>
+      <div class="controls">
+        <button id="analyzeBtn">Analisis Teks</button>
+        <button id="clearBtn" class="secondary">Kosongkan</button>
+        <button id="localOnlyBtn" class="secondary">Analisis (Lokal Sahaja)</button>
+      </div>
+
+      <div id="results" class="card">
+        <h2>Keputusan Analisis (Lokal)</h2>
+        <div id="localSummary"><em>Belum dianalisis.</em></div>
+        <div id="localIssues"></div>
+        <div id="localSuggestions"></div>
+      </div>
+
+      <!-- API Result Card -->
+      <div id="apiResult" class="card" style="display:none;">
+        <h2>Hasil Pembetulan API</h2>
+        <div id="scoreLabel" class="scoreLabel"></div>
+        <div class="progress" aria-hidden="true"><div id="apiProgress" class="progress-bar"></div></div>
+
+        <h3>Dibetulkan</h3>
+        <pre id="correctedText" class="correctedText" style="white-space:pre-wrap"></pre>
+
+        <h3>Penjelasan / Cadangan</h3>
+        <ul id="apiExplanations" class="explainList"></ul>
+
+        <h3>Perbandingan (Original ↔ Corrected)</h3>
+        <div id="diffWrap" class="diffWrap"></div>
+      </div>
+
+    </section>
+
+    <aside class="gamification">
+      <h2>Papan Gamifikasi</h2>
+      <div class="score card">
+        <p><strong>Mata:</strong> <span id="points">0</span></p>
+        <p><strong>Bintang:</strong> <span id="stars">0</span> / 5</p>
+        <div class="progressBar">
+          <div id="progressFill"></div>
+        </div>
+
+        <div class="scoreControls">
+          <button id="resetBtn" class="danger">Reset Semua</button>
+          <button id="exportBtn" class="secondary">Eksport Sejarah (.json)</button>
+        </div>
+      </div>
+
+      <div class="badges card">
+        <h3>Lencana</h3>
+        <div id="badgeList" class="badgesGrid"></div>
+      </div>
+
+      <div class="history card">
+        <h3>Sejarah</h3>
+        <ul id="historyList"></ul>
+      </div>
+    </aside>
+
+    <footer>
+      <p>Demo oleh Ajim — versi gabungan rule-based + API.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
